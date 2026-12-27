@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ponctuation et phrase lisible</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}@media(max-width:640px){td:first-child{white-space:normal}.carte table{display:block;overflow-x:auto;max-width:100%}}@media print{body{font-size:12.5px}table{font-size:12px}th,td{padding:5px 8px}.carte{padding:10px 14px;margin:8px 0}h2{margin-top:16px;break-after:avoid}tr,.enc,li{break-inside:avoid}.wrap{padding-bottom:0}footer{margin-top:14px;padding:10px}}</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Écrits professionnels · @learning <span>/</span> Module 3</div><h1>Ponctuation et phrase lisible</h1><p class="sous">Fiche mémo — Virgule, signes, majuscules, phrases courtes et reliées</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="ecrits_pro_elearning_v2_m3_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<h2><span class="num">1 ·</span>Une phrase lisible</h2>
+<div class="carte">
+<p>Une phrase se lit du premier coup quand elle porte <b>une seule idée principale</b> et que le lecteur sait tout de suite qui fait quoi. Repère utile : au-delà de deux lignes, demandez-vous si la phrase ne peut pas être coupée.</p>
+<table><thead><tr><th>Défaut</th><th>Le remède</th><th>Exemple juste</th></tr></thead><tbody><tr><td><b>Trop d'idées dans une phrase</b></td><td>Un point entre deux idées, plutôt qu'un « et » de plus.</td><td>Nous avons reçu votre dossier. Il sera étudié lundi.</td></tr><tr><td><b>Sujet loin du verbe</b></td><td>Rapprochez le sujet de son verbe ; placez les compléments en tête ou en fin de phrase.</td><td>Dès réception des pièces, notre service étudiera votre dossier.</td></tr><tr><td><b>Cascade de « qui » et de « que »</b></td><td>Coupez après la première relative.</td><td>Le conseiller qui suit votre dossier vous appellera. Il vous proposera un rendez-vous.</td></tr><tr><td><b>Idées sans lien</b></td><td>Un connecteur dit au lecteur comment deux idées s'enchaînent.</td><td>Votre dossier est complet. <b>Par conséquent</b>, nous lançons l'étude.</td></tr></tbody></table>
+<div class="enc ci"><span class="t">LES CONNECTEURS UTILES</span>Conmodule : <b>donc, par conséquent, c'est pourquoi</b>. Opposition : <b>mais, néanmoins, en revanche, toutefois</b>. Ajout : <b>de plus, en outre</b>. Explication : <b>car, en effet</b>.</div>
+</div>
+<h2><span class="num">2 ·</span>La virgule</h2>
+<div class="carte">
+<p>La virgule marque une articulation logique, pas une respiration. Avant d'en placer une, demandez-vous quelle règle la justifie.</p>
+<table><thead><tr><th>Cas</th><th>La règle</th><th>Exemples justes</th></tr></thead><tbody><tr><td><b>Sujet et verbe</b></td><td><b>Jamais</b> de virgule entre eux, même si le sujet est long, sauf pour encadrer une incise (deux virgules).</td><td>Le contrat que vous avez signé le 3 mars prend effet le 1er avril.</td></tr><tr><td><b>Verbe et complément</b></td><td>Pas de virgule entre le verbe et son complément direct.</td><td>Nous vous adressons le duplicata demandé.</td></tr><tr><td><b>Énumération</b></td><td>Une virgule entre les éléments, mais pas devant le « et » final.</td><td>votre RIB, votre avis d'imposition et un justificatif de domicile</td></tr><tr><td><b>Complément en tête</b></td><td>En règle générale, une virgule après un complément ou une subordonnée placés en tête de phrase (elle peut s'omettre après un complément très court).</td><td>Dès réception de votre dossier, nous… · Si vous le souhaitez, nous…</td></tr><tr><td><b>Élément inséré (incise, apposition)</b></td><td>Au milieu de la phrase : deux virgules, l'une avant, l'autre après. Jamais une seule à cet endroit.</td><td>Votre conseiller, M. Durand, vous rappellera.</td></tr><tr><td><b>Mais, car</b></td><td>Une virgule devant, quand ils relient deux propositions.</td><td>Le virement est bloqué, car le RIB est incomplet.</td></tr></tbody></table>
+<div class="enc al"><span class="t">LE PIÈGE LE PLUS FRÉQUENT</span>« Le dossier que vous nous avez transmis<b>,</b> est complet » : la virgule coupe le sujet de son verbe. Elle est fautive, quelle que soit la longueur du sujet.</div>
+</div>
+<h2><span class="num">3 ·</span>Les autres signes et les espaces</h2>
+<div class="carte">
+<p>Chaque signe a un rôle précis. Les espaces font partie de la ponctuation française.</p>
+<table><thead><tr><th>Signe</th><th>La règle</th><th>Exemples justes</th></tr></thead><tbody><tr><td><b>Deux-points</b></td><td>Il annonce une liste, une explication ou une citation. Après lui : minuscule, sauf nom propre, citation ou discours direct.</td><td>Il nous manque un document : votre avis d'imposition.</td></tr><tr><td><b>Point d'interrogation</b></td><td>Uniquement pour une question directe. Une question indirecte se termine par un point, comme une demande (« Merci de… »).</td><td>Pouvez-vous nous rappeler ? · Nous aimerions savoir si vous êtes disponible.</td></tr><tr><td><b>Trait d'union</b></td><td>Il relie le verbe et le pronom dans une question inversée.</td><td>Pouvez-vous · Souhaitez-vous · A-t-il reçu</td></tr><tr><td><b>Etc.</b></td><td>Une virgule devant, un seul point après, jamais de points de suspension.</td><td>factures, relevés, etc.</td></tr><tr><td><b>Parenthèse</b></td><td>Quand elle termine la phrase, le point final se place après la parenthèse fermante (sauf si la parenthèse contient une phrase complète).</td><td>Le délai est de dix jours (hors week-end).</td></tr><tr><td><b>Les espaces</b></td><td>Une espace avant <b>: ; ? !</b> et à l'intérieur des guillemets « ». Aucune espace avant le point et la virgule (en typographie, « espace » est féminin).</td><td>Il manque une pièce : le RIB. · Pouvez-vous nous rappeler ?</td></tr></tbody></table>
+<div class="enc ci"><span class="t">LE POINT D'EXCLAMATION</span>Il marque l'émotion. Dans un écrit professionnel, réservez-le aux remerciements ou aux félicitations : ailleurs, il paraît familier, voire agressif.</div>
+</div>
+<h2><span class="num">4 ·</span>Les majuscules</h2>
+<div class="carte">
+<p>La majuscule signale un début de phrase, un nom propre, un titre adressé à votre interlocuteur (Madame, Maître) ou une institution (l'État). Ailleurs, elle est fautive.</p>
+<table><thead><tr><th>Cas</th><th>La règle</th><th>Exemples justes</th></tr></thead><tbody><tr><td><b>Début de phrase</b></td><td>Au premier mot de chaque phrase, et au premier mot du texte qui suit la formule d'appel.</td><td>Madame,<br>Nous avons bien reçu votre courrier.</td></tr><tr><td><b>Jours et mois</b></td><td>Minuscules (sauf en début de phrase et pour les fêtes : le 14 Juillet).</td><td>mardi 3 mars · en juin</td></tr><tr><td><b>Nationalités</b></td><td>Majuscule au nom qui désigne des personnes, minuscule à l'adjectif.</td><td>les Belges · nos clients belges</td></tr><tr><td><b>Capitales accentuées</b></td><td>Les capitales gardent leurs accents.</td><td>À compter du 1er juin · État</td></tr><tr><td><b>Abréviations</b></td><td>M. pour Monsieur, Mme pour Madame (sans point) ; « Mr » est l'abréviation anglaise. On n'abrège pas quand on s'adresse à la personne : « Monsieur, », « Madame, ».</td><td>M. Durand · Mme Petit</td></tr><tr><td><b>Après un deux-points</b></td><td>Minuscule, sauf nom propre, citation ou discours direct.</td><td>Deux options s'offrent à vous : le remboursement ou l'avoir.</td></tr></tbody></table>
+<div class="enc al"><span class="t">PAS DE PHRASE EN CAPITALES</span>À l'écran, un texte en capitales se lit moins vite et donne l'impression de crier. Pour faire ressortir une information, mettez-la en <b>gras</b>, avec modération.</div>
+</div>
+<h2><span class="num">5 ·</span>La mise en page du mail</h2>
+<div class="carte">
+<p>La mise en page prolonge la ponctuation : elle montre au lecteur comment le message est organisé.</p>
+<table><thead><tr><th>Élément</th><th>La règle</th><th>En pratique</th></tr></thead><tbody><tr><td><b>Paragraphes</b></td><td>Un paragraphe par idée, séparés par une ligne blanche.</td><td>Ouverture · réponse · suite à donner · formule de politesse</td></tr><tr><td><b>Listes</b></td><td>Annoncez-les par un deux-points et ponctuez tous les éléments de la même façon.</td><td>Pièces à fournir :<br>– votre RIB ;<br>– un justificatif de domicile.</td></tr><tr><td><b>Mise en valeur</b></td><td>Le gras, avec modération ; jamais un texte entier en capitales.</td><td>La date limite en gras, une seule fois</td></tr><tr><td><b>Relecture</b></td><td>Une lecture pour le sens, une seconde pour la ponctuation et les majuscules.</td><td>Chaque virgule, chaque majuscule : quelle règle la justifie ?</td></tr></tbody></table>
+
+</div>
+<h2><span class="num">6 ·</span>À retenir</h2>
+<div class="carte"><ol class="q"><li>Une idée par phrase ; au-delà de deux lignes, coupez et reliez par un connecteur.</li><li>Jamais de virgule entre le sujet et son verbe ; une incise s'encadre par deux virgules.</li><li>Une question indirecte se termine par un point ; etc. ne prend qu'un point.</li><li>Jours et mois en minuscules, capitales accentuées, M. et Mme, jamais de phrase en capitales.</li></ol></div>
+<h2><span class="num">7 ·</span>Sources</h2><div class="carte"><ul><li>Office québécois de la langue française, <i>Vitrine linguistique</i> : « Ponctuation : principes généraux », « Énumération horizontale », « Énumération verticale » (vitrinelinguistique.oqlf.gouv.qc.ca).</li></ul><p style="font-size:13.5px">Sources consultées le 27 décembre 2026.</p></div><footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
